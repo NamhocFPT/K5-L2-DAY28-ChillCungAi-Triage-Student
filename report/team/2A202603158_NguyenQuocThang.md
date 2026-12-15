@@ -13,7 +13,7 @@
   - **Phần A (+4đ):** Đặc tả 5 tính năng CVAT (cảnh báo nhảy kích thước, lật yaw, hộp 0 điểm LiDAR, gợi ý nối track, đánh dấu khoảng đứt ego) tại `ket-qua/cvat_features.md`.
   - **Phần B (+6đ):** Viết `src/tinh-nang/track_health.py` hiện thực tính năng #1–#4 (cảnh báo `SIZE` / `YAW` / `EMPTY` / `BREAK`, có bù chuyển động xe thu khi nối track). Kết quả trên 5 sequence: 1 542 cảnh báo, chỉ cần xem 1 431/6 816 hộp (21,0%) thay vì rà toàn bộ; 64/133 episode `size/yaw/id` phía nhãn (48,1%) trùng cảnh báo.
   - **Công cụ hỗ trợ T4:** `src/tinh-nang/check_triage.py` hợp nhất 4 phần triage, kiểm 40/40, báo trùng / evidence không có số và in bảng đếm nguyên nhân cho P4.
-- **Thống kê nguyên nhân gốc trên 40 episode mẫu:** LBL ‹a›/40 · MDL ‹b›/40 · SNS ‹c›/40 · PRC ‹d›/40 (từ `check_triage.py`).
+- **Thống kê nguyên nhân gốc trên 40 episode mẫu:** LBL 7/40 · MDL 24/40 · SNS 8/40 · PRC 1/40 (từ `check_triage.py` trên `ket-qua/triage.json`). Khi hợp nhất, tôi kiểm lại #31–#40 bằng so khớp v1/v2 và đổi 5 mã có bằng chứng ngược: 2 miss class 5 từ LBL sang MDL (v1 khớp 7/8 và 5/5 frame), 1 fp từ MDL sang LBL (nhãn thủng frame 10–14 trong khi v1 và v2 cùng dự đoán), 1 miss từ SNS sang LBL (hộp 0 điểm duy nhất trong frame), 1 miss từ LBL sang PRC (nhãn lệch 1 frame sau khoảng đứt, IoU 0,80–0,94 với nhãn frame trước).
 
 ## Sử dụng công cụ AI (đã được coach cho phép)
 
