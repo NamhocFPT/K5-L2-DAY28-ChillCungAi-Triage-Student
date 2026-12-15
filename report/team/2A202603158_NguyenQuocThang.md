@@ -10,9 +10,17 @@
 - **T4 (Hợp nhất & Kiểm soát chất lượng bằng chứng):** Thu thập kết quả từ 4 thành viên, hợp nhất trên `error_triage.html`, giải quyết các mục xung đột, kiểm tra đủ 40/40 mục đều có mã nguyên nhân gốc hợp lệ và bằng chứng chứa số liệu lập luận rõ ràng — xuất `ket-qua/triage.json`.
 - **T5 & T6 (Bàn giao số liệu):** Trích xuất danh sách episode lỗi nhãn (`LBL`) bàn giao cho P3 sửa nhãn và tổng hợp bảng phân bố `MDL / LBL / SNS / PRC` gửi P4 đưa vào `report/team/group_report.md`.
 - **Phần nâng cao / Bonus (+10 điểm):**
-  - **Phần A (+4đ):** Tổng hợp và đặc tả ≥ 5 tính năng CVAT gắn với số liệu lỗi thực tế của nhóm tại `ket-qua/cvat_features.md`.
-  - **Phần B (+6đ):** Xây dựng công cụ thực thi trên dữ liệu thực hành tại `src/tinh-nang/`, đo lường con số hiệu quả, cung cấp nội dung Slide 6 cho `ket-qua/present.pdf` và trình diễn trực tiếp ≤ 2 phút.
-- *(Điền bổ sung thống kê tổng hợp từ 40 episode và con số hiệu quả của tính năng Bonus...)*
+  - **Phần A (+4đ):** Đặc tả 5 tính năng CVAT (cảnh báo nhảy kích thước, lật yaw, hộp 0 điểm LiDAR, gợi ý nối track, đánh dấu khoảng đứt ego) tại `ket-qua/cvat_features.md`.
+  - **Phần B (+6đ):** Viết `src/tinh-nang/track_health.py` hiện thực tính năng #1–#4 (cảnh báo `SIZE` / `YAW` / `EMPTY` / `BREAK`, có bù chuyển động xe thu khi nối track). Kết quả trên 5 sequence: ‹N› cảnh báo, chỉ cần xem ‹x›/‹y› hộp (‹z›%) thay vì rà toàn bộ; ‹h›/‹e› episode `size/yaw/id` phía nhãn trùng cảnh báo.
+  - **Công cụ hỗ trợ T4:** `src/tinh-nang/check_triage.py` hợp nhất 4 phần triage, kiểm 40/40, báo trùng / evidence không có số và in bảng đếm nguyên nhân cho P4.
+- **Thống kê nguyên nhân gốc trên 40 episode mẫu:** LBL ‹a›/40 · MDL ‹b›/40 · SNS ‹c›/40 · PRC ‹d›/40 (từ `check_triage.py`).
+
+## Sử dụng công cụ AI (đã được coach cho phép)
+
+- **Công cụ:** Claude Code (Anthropic).
+- **AI đã làm:** viết mã `src/tinh-nang/track_health.py` và `src/tinh-nang/check_triage.py` dựa trên API `evalkit` có sẵn; soạn khung 5 tính năng và mục Phần B trong `ket-qua/cvat_features.md`; soạn khung báo cáo này. Số liệu thật trong các tệp do tôi tự chạy công cụ và điền.
+- **AI không làm:** phân loại nguyên nhân gốc và viết `evidence` trong `triage.json`; không nhận gói `student_pack/` hay số liệu từng hộp/episode.
+- **Cách tôi kiểm lại:** đọc lại mã; chạy hai công cụ trên gói dữ liệu giả có lỗi cài sẵn (`track_health.py` bắt đủ 4/4 loại lỗi, nối track sau bù ego lệch 0,00 m; `check_triage.py` báo đúng mục trùng, thiếu, evidence không có số); ‹bổ sung: đối chiếu cảnh báo của `track_health.py` với ‹k› episode xem trực tiếp trên `error_triage.html`›.
 
 ## Kiểm chứng và điều đã học
 
