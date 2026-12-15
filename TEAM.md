@@ -6,9 +6,9 @@
 | Họ và tên | MSSV | Vai trò | Phần việc |
 | --- | --- | --- | --- |
 | Đỗ Hoàng Anh | 2A202603187 | **P1** · Trưởng đánh giá | **Dẫn T2–T3:** chạy `evalkit` tái lập số liệu v1 & v2 (`ket-qua/metrics_repro.md`), cắt lát & phân tích theo thời gian/khoảng đứt (`ket-qua/slices.md`). **T4:** phân loại mẫu #01–#10, phản biện chéo #11–#15. **T6:** tính bảng Recall có trọng số theo class gửi P4; viết `report/team/2A202603187_DoHoangAnh.md`. **T7:** trình bày Slide 2–3 & làm Exit ticket. |
-| Nguyễn Quốc Thắng | 2A202603158 | **P2** · Trưởng phân loại | **Dẫn T4:** chạy `python -m evalkit --sample CHILLCUNGAI` tạo `ket-qua/sample40.json`; phân loại mẫu #11–#20, phản biện chéo #21–#25; hợp nhất 4 phần vào `ket-qua/triage.json` (đủ 40/40 mục, 100% `evidence` có số), trích danh sách `LBL` chuyển P3. **T6:** thống kê nguyên nhân gốc gửi P4; viết `report/team/2A202603158_NguyenQuocThang.md`. **T7:** trình bày Slide 4 & làm Exit ticket. |
+| Nguyễn Quốc Thắng | 2A202603158 | **P2** · Trưởng phân loại & **Phụ trách Bonus (+10đ)** | **Dẫn T4:** chạy `python -m evalkit --sample CHILLCUNGAI` tạo `ket-qua/sample40.json`; phân loại mẫu #11–#20, phản biện chéo #21–#25; hợp nhất 4 phần vào `ket-qua/triage.json` (đủ 40/40 mục, 100% `evidence` có số), trích danh sách `LBL` chuyển P3. **Phụ trách Phần nâng cao (+10đ):** hoàn thiện ≥ 5 tính năng trong `ket-qua/cvat_features.md` (+4đ), code & đo hiệu quả ≥ 1 tính năng trong `src/tinh-nang/` (+6đ), gửi nội dung Slide 6 cho P4. **T6:** thống kê nguyên nhân gốc gửi P4; viết `report/team/2A202603158_NguyenQuocThang.md`. **T7:** trình bày Slide 4, Slide 6 + Live Demo ≤ 2′ & làm Exit ticket. |
 | Nguyễn Hoài Nam | 2A202603186 | **P3 + P5** · Trưởng sửa nhãn kiêm Điều phối | **Dẫn T1, T5 & Điều phối cả buổi:** giữ `TEAM.md`, kiểm `check_setup.py`, quản trị Git/NDA, kiểm stage và push 2 tag cứng `fixes-d28` (phút 110) & `nop-d28` (phút 135). **T4:** phân loại mẫu #21–#30, phản biện chéo #31–#35. **T5:** sửa nhãn dựa trên điểm LiDAR (≤ 30 thao tác) xuất `ket-qua/fixes.csv`, gửi căn cứ sửa cho P4. **T6:** viết `report/team/2A202603186_NguyenHoaiNam.md`. **T7:** hỗ trợ chất vấn phần sửa nhãn & làm Exit ticket. |
-| Nguyễn Quang Thức | 2A202603116 | **P4** · Trưởng báo cáo | **Dẫn T6:** phối hợp quan sát bản đồ nhiệt ở T2–T3; **T4:** phân loại mẫu #31–#40, phản biện chéo #01–#05; **T6:** biên soạn báo cáo 1 trang `report/team/group_report.md`, chốt `ket-qua/decision.md` (Release / Hold / Rework kèm điều kiện), hoàn thiện 5 slide `ket-qua/present.pdf`, viết `report/team/2A202603116_NguyenQuangThuc.md`. **T7:** trình bày Slide 1 & 5, điều phối trả lời chất vấn & làm Exit ticket. |
+| Nguyễn Quang Thức | 2A202603116 | **P4** · Trưởng báo cáo | **Dẫn T6:** phối hợp quan sát bản đồ nhiệt ở T2–T3; **T4:** phân loại mẫu #31–#40, phản biện chéo #01–#05; **T6:** biên soạn báo cáo 1 trang `report/team/group_report.md`, chốt `ket-qua/decision.md` (Release / Hold / Rework kèm điều kiện), hoàn thiện 6 slide `ket-qua/present.pdf` (5 slide chính + Slide 6 Bonus từ P2), viết `report/team/2A202603116_NguyenQuangThuc.md`. **T7:** trình bày Slide 1 & 5, điều phối trả lời chất vấn & làm Exit ticket. |
 
 | Mã | Vai trò | Dẫn chặng | Việc chính |
 | --- | --- | --- | --- |
@@ -37,6 +37,20 @@ Trưởng đánh giá dẫn cả T2 và T3. Nhóm 5 người có Điều phối 
 
 ---
 
+## Lộ trình thực hiện Phần nâng cao / Bonus (+10 điểm)
+
+- **Người phụ trách:** **Nguyễn Quốc Thắng** (`2A202603158` · P2)
+- **Mốc nộp:** Phút **135** (cùng tag `nop-d28`), trình diễn trực tiếp **≤ 2 phút** ở Slide 6 trong tổng 6 phút trình bày của nhóm.
+- **Phân bổ thời gian tối ưu (không đè lên Chặng T4):**
+  1. **Phút 10–45 (khi P1 đang làm T2–T3):** Khởi tạo script tính năng trong `src/tinh-nang/` tận dụng API `evalkit` (`load_seq`, `match_all`, `build_episodes`), ví dụ công cụ CLI kiểm tra **Sức khỏe Track / Phát hiện nhãn bất thường** (nhảy kích thước `l×w×h`, lật hướng `yaw`, hộp nhãn `0` điểm LiDAR, gợi ý nối track qua khoảng đứt).
+  2. **Phút 45–90 (Chặng T4 chính của P2):** Tập trung hoàn thành 100% `sample40.json` và `triage.json`; đồng thời ghi nhanh ≥ 5 mã `sequence / track / episode` kèm con số thực tế tiêu biểu để làm dẫn chứng cho Phần A.
+  3. **Phút 90–125 (khi P3 làm T5 và P4 viết báo cáo T6):**
+     - Điền hoàn chỉnh ≥ 5 tính năng kèm số liệu thật vào `ket-qua/cvat_features.md` (**Phần A · +4 điểm**).
+     - Chạy công cụ trong `src/tinh-nang/` trên `student_pack/`, lấy **1 con số đo hiệu quả** + hoàn thiện hướng dẫn chạy **≤ 5 dòng** (**Phần B · +6 điểm**).
+     - Gửi tóm tắt danh sách tính năng + kết quả đo cho P4 trước **phút 125** để đưa vào **Slide 6** của `ket-qua/present.pdf`, và chuẩn bị kịch bản live demo ≤ 2 phút.
+
+---
+
 ## Quy định sở hữu tệp & Quy trình Pull/Push (Tránh xung đột Git)
 
 1. **Sau khi clone / pull về máy cá nhân:**
@@ -51,7 +65,7 @@ Trưởng đánh giá dẫn cả T2 và T3. Nhóm 5 người có Điều phối 
    *(Phải in ra `Sẵn sàng.`. Tuyệt đối không xóa `student_pack` khỏi `.gitignore`, không commit dữ liệu hay ảnh chụp màn hình dữ liệu VinFast).*
 3. **Phân quyền chỉnh sửa tệp trên Git (mỗi tệp chỉ 1 người commit chính để không bị conflict):**
    - **Đỗ Hoàng Anh (P1):** `ket-qua/metrics_repro.md`, `ket-qua/slices.md`, `report/team/2A202603187_DoHoangAnh.md`
-   - **Nguyễn Quốc Thắng (P2):** `ket-qua/sample40.json`, `ket-qua/triage.json`, `report/team/2A202603158_NguyenQuocThang.md`
+   - **Nguyễn Quốc Thắng (P2 + Bonus):** `ket-qua/sample40.json`, `ket-qua/triage.json`, `ket-qua/cvat_features.md`, `src/tinh-nang/*`, `report/team/2A202603158_NguyenQuocThang.md`
    - **Nguyễn Hoài Nam (P3 + P5):** `TEAM.md`, `ket-qua/fixes.csv` *(commit & tag `fixes-d28` đúng 1 lần ở phút 110)*, `report/team/2A202603186_NguyenHoaiNam.md`
    - **Nguyễn Quang Thức (P4):** `report/team/group_report.md`, `ket-qua/decision.md`, `ket-qua/present.pdf`, `report/team/2A202603116_NguyenQuangThuc.md`
 4. **Trước mỗi lần commit:** Luôn kiểm tra `git status --short` và `git diff --cached --name-only` để chắc chắn chỉ stage đúng các tệp trong `SUBMISSION.md`.
