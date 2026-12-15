@@ -20,10 +20,10 @@
 - **Công cụ:** Claude Code (Anthropic).
 - **AI đã làm:** viết mã `src/tinh-nang/track_health.py` và `src/tinh-nang/check_triage.py` dựa trên API `evalkit` có sẵn; soạn khung 5 tính năng và mục Phần B trong `ket-qua/cvat_features.md`; soạn khung báo cáo này; điền số liệu tổng hợp vào `cvat_features.md` và mục Phần B ở trên từ kết quả chạy công cụ.
 - **AI chạy trên dữ liệu:** giải nén `student_pack/` vào repo (đã `.gitignore`), chạy `check_setup.py`, `python -m evalkit --sample CHILLCUNGAI`, `--metrics all [--v1]` và `track_health.py` ngay trên máy nhóm; chỉ đọc kết quả tổng hợp (theo sequence / gộp), không đọc tệp nhãn hay số liệu từng hộp.
-- **AI không làm:** phân loại nguyên nhân gốc và viết `evidence` trong `triage.json`.
+- **AI soạn nháp triage:** theo yêu cầu của tôi, AI đọc số đo tổng hợp theo episode (số điểm LiDAR, khoảng cách, IoU, so khớp v1/v2, kích thước trung vị theo class) và soạn nháp mã nguyên nhân + `evidence` cho episode #11–#20 (`ket-qua/triage_p2_11-20.json`) và ý kiến phản biện #21–#25 (`ket-qua/phan_bien_p2_21-25.json`). Tôi xem lại từng mục trên `error_triage.html` (BEV, đồ thị số điểm) trước khi nhập vào bản của nhóm; mục nào tôi đổi mã sẽ ghi lại ở đây: ‹…›.
 - **Cách tôi kiểm lại:** đọc lại mã; chạy hai công cụ trên gói dữ liệu giả có lỗi cài sẵn (`track_health.py` bắt đủ 4/4 loại lỗi, nối track sau bù ego lệch 0,00 m; `check_triage.py` báo đúng mục trùng, thiếu, evidence không có số); ‹bổ sung: đối chiếu cảnh báo của `track_health.py` với ‹k› episode xem trực tiếp trên `error_triage.html`›.
 
 ## Kiểm chứng và điều đã học
 
-- **Kết quả đã kiểm & cách kiểm:** *(Nêu một trường hợp giả thuyết cạnh tranh giữa hai mã nguyên nhân, phép đo đã dùng để kiểm chứng và phân biệt...)*
-- **Điều đã học:** *(Nêu một bài học rút ra khi phân tích theo đơn vị episode thay vì từng frame rời rạc, dùng số liệu tổng hợp...)*
+- **Kết quả đã kiểm & cách kiểm:** 4 episode `size` class 3 trong mẫu (#15, #21, #22, #23) có thể là LBL (nhãn trôi kích thước, ví dụ một track nhảy 6,88 → 10,02 m) hoặc MDL. Phép đo phân biệt: tỉ lệ chiều dài dự đoán/nhãn trên toàn bộ 125 cặp class 3 là **0,62 ở v2 nhưng 1,00 ở v1**, còn chiều rộng giữ 1,00 ở cả hai bản; 4 episode có tỉ lệ 0,61–0,63. Vì vậy chọn MDL (v2 thu ngắn chiều dài class 3 hệ thống), còn phần trôi kích thước nhãn chỉ ghi là ứng viên sửa ở T5.
+- **Điều đã học:** Xem episode cùng ngữ cảnh frame mới thấy nguyên nhân chung: ở sequence_04 frame 20–24 có 77 episode chồng nhau, số hộp nhãn tăng từ ~30 lên 52–55 rồi về 32, và v1 cũng chỉ khớp 146/256 — nếu đếm từng frame lỗi rời rạc sẽ quy cho mô hình v2, nhưng theo episode và so v1 thì đây là lỗi quy trình (PRC). ‹Sửa lại bằng lời của bạn.›
