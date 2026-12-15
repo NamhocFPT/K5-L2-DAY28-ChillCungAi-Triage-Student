@@ -1,4 +1,7 @@
-# Báo cáo gửi đội mô hình — Nhóm <tên>
+# Báo cáo gửi đội mô hình — Nhóm ChillCungAi
+
+- Mã nhóm: `CHILLCUNGAI`
+- Phụ trách tổng hợp: **Nguyễn Quang Thức** (`2A202603116` · P4 — Trưởng báo cáo)
 
 Một trang. Chỉ ghi số tổng hợp; không dán ảnh, nhãn hay số liệu từng hộp của dữ liệu VinFast.
 
@@ -12,10 +15,10 @@ Recall gộp v1 = … (TP / số hộp nhãn), v2 = … (TP / số hộp nhãn).
 
 | Nguyên nhân | Số episode trong mẫu v2 | Số đã phân loại dùng làm mẫu số |
 | --- | --- | --- |
-| MDL | | |
-| LBL | | |
-| SNS | | |
-| PRC | | |
+| MDL | | 40 |
+| LBL | | 40 |
+| SNS | | 40 |
+| PRC | | 40 |
 
 Nếu ước lượng phần chênh lệch recall theo nguyên nhân, ghi cách so cùng hộp và frame giữa hai bản, cách xử lý mẫu ưu tiên loại lỗi và giả định còn lại. Ghi “chưa đủ chứng cứ để quy phần chênh lệch” khi dữ liệu chỉ hỗ trợ mô tả mẫu v2.
 
