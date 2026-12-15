@@ -13,7 +13,7 @@ Mỗi ô recall ghi cả tỉ lệ và tử số / mẫu số, ví dụ `71,2% (
 | Khoảng cách ≥ 30 m | `hypot(x, y) >= 30` | 79,9% (3070/3842) | 78,1% (3002/3842) | -1,8 | Giảm ít dù ở xa hơn, nên khoảng cách không phải lý do chính |
 | Class 1 | `cls == 1` | 82,8% (3808/4597) | 82,4% (3787/4597) | -0,5 | Gần như không đổi |
 | Class 2 | `cls == 2` | 91,0% (202/222) | 91,0% (202/222) | +0,0 | Không đổi |
-| Class 3 | `cls == 3` | 80,6% (125/155) | 80,6% (125/155) | +0,0 | Không đổi |
+| Class 3 | `cls == 3` | 80,6% (125/155) | 80,6% (125/155) | +0,0 | Recall không đổi, nhưng **che một lỗi kích thước của v2** (xem mục riêng bên dưới) |
 | Class 4 | `cls == 4` | 83,9% (1107/1320) | 82,8% (1093/1320) | -1,1 | Giảm ít |
 | Class 5 | `cls == 5` | 84,5% (441/522) | 44,3% (231/522) | -40,2 | **Lát làm thay đổi kết luận:** chiếm 210/245 hộp mất (85,7%) |
 | 0 điểm LiDAR | `n_points == 0`, `src=label` | 7,1% (46/649) | 6,9% (45/649) | -0,2 | Thấp ở cả hai bản |
@@ -43,6 +43,18 @@ Các lát chồng nhau nên không cộng số hộp mất giữa các nhóm lá
 Class 5 giảm ở cả 5 sequence. Hộp class 5 có kích thước trung vị 0,8 × 0,8 × 1,7 m.
 
 So trên **cùng hộp nhãn**: 5438 hộp cả hai bản khớp, 245 hộp chỉ v1 khớp, 0 hộp chỉ v2 khớp, 1133 hộp cả hai bỏ sót. Nhãn và điểm LiDAR dùng cho hai bản là như nhau, nên phần chênh 245 hộp nghiêng về **MDL**, trái với kết luận của đội mô hình rằng nguyên nhân là nhãn. Giới hạn: một số nhãn trong 245 hộp này vẫn có thể sai, cần kiểm ở T4.
+
+## Lỗi mà recall ở IoU 0,3 không thấy: class 3 bị vẽ ngắn
+
+Ở IoU 0,3, recall class 3 của hai bản bằng nhau. Khi nâng ngưỡng, v2 mất hết:
+
+| Ngưỡng IoU | Recall class 3, v1 (a/b) | Recall class 3, v2 (a/b) |
+| --- | --- | --- |
+| 0,3 | 80,6% (125/155) | 80,6% (125/155) |
+| 0,5 | 80,6% (125/155) | 78,1% (121/155) |
+| 0,7 | 80,0% (124/155) | 0,0% (0/155) |
+
+Trên 125 hộp class 3 đã khớp, chiều dài dự đoán của v2 có trung vị bằng 0,62 lần nhãn, và cả 125/125 hộp lệch quá 1,3 lần. Với v1, trung vị là 1,00 và không hộp nào lệch quá 1,3 lần. Chiều rộng và chiều cao của v2 vẫn đúng (trung vị 1,00 và 1,01). Nhãn dùng cho hai bản là như nhau, nên lỗi này nghiêng rõ về **MDL**. Kết quả trái với nhận định “ổn định hơn ở xe lớn” trong báo cáo của đội mô hình.
 
 ## Lát nào có recall thấp ở cả hai bản (khả năng không phải do mô hình)?
 
