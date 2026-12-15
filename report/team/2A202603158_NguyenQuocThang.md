@@ -11,15 +11,16 @@
 - **T5 & T6 (Bàn giao số liệu):** Trích xuất danh sách episode lỗi nhãn (`LBL`) bàn giao cho P3 sửa nhãn và tổng hợp bảng phân bố `MDL / LBL / SNS / PRC` gửi P4 đưa vào `report/team/group_report.md`.
 - **Phần nâng cao / Bonus (+10 điểm):**
   - **Phần A (+4đ):** Đặc tả 5 tính năng CVAT (cảnh báo nhảy kích thước, lật yaw, hộp 0 điểm LiDAR, gợi ý nối track, đánh dấu khoảng đứt ego) tại `ket-qua/cvat_features.md`.
-  - **Phần B (+6đ):** Viết `src/tinh-nang/track_health.py` hiện thực tính năng #1–#4 (cảnh báo `SIZE` / `YAW` / `EMPTY` / `BREAK`, có bù chuyển động xe thu khi nối track). Kết quả trên 5 sequence: ‹N› cảnh báo, chỉ cần xem ‹x›/‹y› hộp (‹z›%) thay vì rà toàn bộ; ‹h›/‹e› episode `size/yaw/id` phía nhãn trùng cảnh báo.
+  - **Phần B (+6đ):** Viết `src/tinh-nang/track_health.py` hiện thực tính năng #1–#4 (cảnh báo `SIZE` / `YAW` / `EMPTY` / `BREAK`, có bù chuyển động xe thu khi nối track). Kết quả trên 5 sequence: 1 542 cảnh báo, chỉ cần xem 1 431/6 816 hộp (21,0%) thay vì rà toàn bộ; 64/133 episode `size/yaw/id` phía nhãn (48,1%) trùng cảnh báo.
   - **Công cụ hỗ trợ T4:** `src/tinh-nang/check_triage.py` hợp nhất 4 phần triage, kiểm 40/40, báo trùng / evidence không có số và in bảng đếm nguyên nhân cho P4.
 - **Thống kê nguyên nhân gốc trên 40 episode mẫu:** LBL ‹a›/40 · MDL ‹b›/40 · SNS ‹c›/40 · PRC ‹d›/40 (từ `check_triage.py`).
 
 ## Sử dụng công cụ AI (đã được coach cho phép)
 
 - **Công cụ:** Claude Code (Anthropic).
-- **AI đã làm:** viết mã `src/tinh-nang/track_health.py` và `src/tinh-nang/check_triage.py` dựa trên API `evalkit` có sẵn; soạn khung 5 tính năng và mục Phần B trong `ket-qua/cvat_features.md`; soạn khung báo cáo này. Số liệu thật trong các tệp do tôi tự chạy công cụ và điền.
-- **AI không làm:** phân loại nguyên nhân gốc và viết `evidence` trong `triage.json`; không nhận gói `student_pack/` hay số liệu từng hộp/episode.
+- **AI đã làm:** viết mã `src/tinh-nang/track_health.py` và `src/tinh-nang/check_triage.py` dựa trên API `evalkit` có sẵn; soạn khung 5 tính năng và mục Phần B trong `ket-qua/cvat_features.md`; soạn khung báo cáo này; điền số liệu tổng hợp vào `cvat_features.md` và mục Phần B ở trên từ kết quả chạy công cụ.
+- **AI chạy trên dữ liệu:** giải nén `student_pack/` vào repo (đã `.gitignore`), chạy `check_setup.py`, `python -m evalkit --sample CHILLCUNGAI`, `--metrics all [--v1]` và `track_health.py` ngay trên máy nhóm; chỉ đọc kết quả tổng hợp (theo sequence / gộp), không đọc tệp nhãn hay số liệu từng hộp.
+- **AI không làm:** phân loại nguyên nhân gốc và viết `evidence` trong `triage.json`.
 - **Cách tôi kiểm lại:** đọc lại mã; chạy hai công cụ trên gói dữ liệu giả có lỗi cài sẵn (`track_health.py` bắt đủ 4/4 loại lỗi, nối track sau bù ego lệch 0,00 m; `check_triage.py` báo đúng mục trùng, thiếu, evidence không có số); ‹bổ sung: đối chiếu cảnh báo của `track_health.py` với ‹k› episode xem trực tiếp trên `error_triage.html`›.
 
 ## Kiểm chứng và điều đã học
